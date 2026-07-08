@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Image Generator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo-wrapper">
+        <div class="logo">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div>
+          <h1>AI Image Generator</h1>
+          <p>Create beautiful AI-style images from prompts</p>
+        </div>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </header>
+
+    <main class="main-content">
+      <section class="generator-box">
+        <form class="prompt-form" id="promptForm">
+          <div class="prompt-container">
+            <textarea
+              class="prompt-input"
+              id="promptInput"
+              placeholder="Describe your imagination in detail..."
+              required
+              autofocus
+            ></textarea>
+
+            <button type="button" class="prompt-btn" id="randomPromptBtn" title="Random prompt">
+              <i class="fa-solid fa-dice"></i>
+            </button>
+          </div>
+
+          <div class="prompt-actions">
+            <div class="select-wrapper">
+              <label>Model</label>
+              <select class="custom-select" id="modelSelect">
+                <option value="FLUX.1-dev">FLUX.1-dev</option>
+                <option value="FLUX.1-schnell">FLUX.1-schnell</option>
+                <option value="DALL·E Style">DALL·E Style</option>
+              </select>
+            </div>
+
+            <div class="select-wrapper">
+              <label>Image Count</label>
+              <select class="custom-select" id="countSelect">
+                <option value="1">1 Image</option>
+                <option value="2">2 Images</option>
+                <option value="3">3 Images</option>
+                <option value="4">4 Images</option>
+              </select>
+            </div>
+
+            <div class="select-wrapper">
+              <label>Aspect Ratio</label>
+              <select class="custom-select" id="ratioSelect">
+                <option value="square">Square</option>
+                <option value="portrait">Portrait</option>
+                <option value="landscape">Landscape</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="generate-row">
+            <button type="submit" class="generate-btn" id="generateBtn">
+              <i class="fa-solid fa-image"></i>
+              Generate Images
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="gallery-section">
+        <div class="gallery-header">
+          <h2>Generated Images</h2>
+          <button class="clear-btn" id="clearGalleryBtn">Clear Gallery</button>
+        </div>
+
+        <div class="image-grid" id="imageGrid">
+          <div class="empty-state" id="emptyState">
+            <i class="fa-regular fa-image"></i>
+            <p>Your generated images will appear here</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
